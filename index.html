@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:rgba(15,23,42,0.95);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#38bdf8;
+}
+
+/* Hero Section */
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px;
+    background:
+    linear-gradient(rgba(15,23,42,.75),rgba(15,23,42,.75)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+/* Profile Image */
+.profile-pic{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid #38bdf8;
+    box-shadow:0 0 30px #38bdf8;
+    margin-bottom:25px;
+    transition:.4s;
+}
+
+.profile-pic:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 50px #38bdf8;
+}
+
+.hero-content h1{
+    font-size:65px;
+    margin-bottom:15px;
+}
+
+.hero-content span{
+    color:#38bdf8;
+}
+
+.hero-content p{
+    font-size:22px;
+    color:#dbeafe;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 35px;
+    background:#38bdf8;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px #38bdf8;
+}
+
+/* Sections */
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    color:#38bdf8;
+    margin-bottom:50px;
+}
+
+/* About */
+.about-container{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.about-container img{
+    width:320px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(56,189,248,.6);
+}
+
+.about-text{
+    flex:1;
+}
+
+.about-text p{
+    font-size:18px;
+    line-height:1.8;
+    color:#cbd5e1;
+}
+
+/* Skills */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.skill-card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    transition:.4s;
+}
+
+.skill-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px #38bdf8;
+}
+
+.skill-card h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+/* Projects */
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:#1e293b;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #38bdf8;
+}
+
+.project-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.project-content{
+    padding:20px;
+}
+
+.project-content h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+/* Contact */
+.contact-box{
+    background:#1e293b;
+    max-width:700px;
+    margin:auto;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.contact-box p{
+    margin:15px 0;
+    color:#cbd5e1;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:25px;
+    background:#020617;
+    color:#94a3b8;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:42px;
+}
+
+.profile-pic{
+    width:2000px;
+    height:1700px;
+}
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    margin-top:10px;
+}
+
+.about-container{
+    justify-content:center;
+    text-align:center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo">Portfolio</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <!-- Replace myphoto.jpg with your image -->
+    <img src="profile.jpeg" alt="Prashanthi Profile Photo" class="profile-pic">
+
+        <h1>Hi, I'm <span>BEEMAVARAPU PRASANTHI</span></h1>
+
+        <p>Web Developer • UI Designer • Problem Solver</p
+
+        <a href="#projects" class="btn">View My Work</a>
+
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-container">
+
+       
+
+        <div class="about-text">
+
+            <p>
+                I am a passionate developer dedicated to creating
+                responsive, user-friendly and visually appealing websites.
+                I enjoy solving problems and building innovative web
+                applications using modern technologies.
+            </p>
+
+            <br>
+
+            <p>
+                My goal is to transform ideas into real-world digital
+                experiences that provide value and excellent user
+                interaction.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Skills -->
+<section id="skills">
+
+    <h2 class="section-title">My Skills</h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Building structured and semantic web pages.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Creating modern and responsive user interfaces.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Adding interactivity and dynamic functionality.</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>React</h3>
+            <p>Developing scalable frontend applications.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Projects -->
+<section id="projects">
+
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
+                 alt="Project">
+
+            <div class="project-content">
+                <h3>Portfolio Website</h3>
+                <p>Professional personal portfolio with responsive design.</p>
+            </div>
+
+        </div>
+
+        <div class="project-card">
+
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+                 alt="Project">
+
+            <div class="project-content">
+                <h3>Analytics Dashboard</h3>
+                <p>Business analytics dashboard with charts and reports.</p>
+            </div>
+
+        </div>
+
+        <div class="project-card">
+
+            <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=900&q=80"
+                 alt="Project">
+
+            <div class="project-content">
+                <h3>E-Commerce Website</h3>
+                <p>Modern online shopping platform with responsive UI.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact -->
+<section id="contact">
+
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-box">
+
+        <p><strong>Email:</strong> nenumymom23@gmail.com</p>
+
+        <p><strong>Phone:</strong> 9182050199</p>
+
+        <p><strong>GitHub:</strong> Bprasanthi11</p>
+
+    
+
+        <br>
+
+        <a href="#" class="btn">Download Resume</a>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Your Name | Professional Portfolio Website
+</footer>
+
+</body>
+</html>
